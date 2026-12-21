@@ -95,7 +95,7 @@ footer{text-align:center;color:var(--mute);padding:2rem}
 const CONFIG = {
   dataUrl: 'https://script.google.com/macros/s/AKfycbzOzYB0T4LVStSR3xj_c7Vq_wTicw6xjYVJe-UFICe4eAZinykpVN3yJ051avaBLmEmbg/exec',  // your Google Apps Script Web app link
   fallbackUrl: '/roles.json',          // used if dataUrl fails
-  discord: '',                         // your Discord invite link
+  discord: 'https://discord.gg/agM3HBEE',  // your Discord invite link
   releases: 'https://github.com/weyer51037-ui/ghjkg/releases',
   refreshMs: 60000
 };
@@ -104,9 +104,10 @@ const ICON = {
   crystal:'<svg viewBox="0 0 24 24"><path d="M12 2l6 7-6 13-6-13z" fill="#d86bff"/><path d="M12 2l6 7h-12z" fill="#f2b6ff"/></svg>',
   sword:'<svg viewBox="0 0 24 24"><path d="M20 3l-9 9 1 1 9-9zM4 17l3 3 2-1-4-4zM9 12l3 3-3 3-3-3z" fill="#5ee6e0"/></svg>',
   uhc:'<svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5z" fill="#6a8cff"/><path d="M12 2v20c-4-2-8-6-8-11V5z" fill="#8fb0ff"/></svg>',
-  spearmace:'<svg viewBox="0 0 24 24"><path d="M3 21L17 7" stroke="#4a4458" stroke-width="2.5"/><path d="M17 7l1-5 4 4z" fill="#5a5470"/><circle cx="5" cy="19" r="2.5" fill="#3a3548"/></svg>'
+  spearmace:'<svg viewBox="0 0 24 24"><path d="M3 21L17 7" stroke="#4a4458" stroke-width="2.5"/><path d="M17 7l1-5 4 4z" fill="#5a5470"/><circle cx="5" cy="19" r="2.5" fill="#3a3548"/></svg>',
+  potpvp:'<svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="3" rx="1" fill="#b98a5a"/><path d="M9.5 5h5v3.2c3 1 5 3.5 5 6.8 0 3.9-3.1 7-7 7s-7-3.1-7-7c0-3.3 2-5.8 5-6.8z" fill="#ff5d73"/><path d="M5.5 15c0 3.9 3.1 7 7 7s7-3.1 7-7z" fill="#d93a58"/><circle cx="9.5" cy="13" r="1.6" fill="#fff" opacity=".55"/></svg>'
 };
-const MODES=[{id:'crystal',n:'Crystal'},{id:'sword',n:'Sword'},{id:'uhc',n:'UHC'},{id:'spearmace',n:'Spear Mace'}];
+const MODES=[{id:'crystal',n:'Crystal'},{id:'sword',n:'Sword'},{id:'uhc',n:'UHC'},{id:'spearmace',n:'Spear Mace'},{id:'potpvp',n:'Pot PvP'}];
 const TIERS=['HT1','LT1','HT2','LT2','HT3','LT3','HT4','LT4','HT5','LT5'];
 const PTS={HT1:60,LT1:44,HT2:30,LT2:20,HT3:10,LT3:6,HT4:4,LT4:3,HT5:2,LT5:1};
 let P=[],loaded=false;
@@ -151,7 +152,7 @@ function countUp(){document.querySelectorAll('[data-n]').forEach(el=>{const n=+e
 function home(){
   const top=P.slice(0,3),order=[top[1],top[0],top[2]].filter(Boolean);
   const total=P.reduce((s,p)=>s+Object.keys(p.tiers).length,0);
-  return `<section class="hero"><h1>Who rules<br>the arena?</h1><p>Crystal, Sword, UHC and Spear Mace rankings from LT5 to HT1. Look up any player.</p>${searchBox()}
+  return `<section class="hero"><h1>Who rules<br>the arena?</h1><p>Crystal, Sword, UHC, Spear Mace and Pot PvP rankings from LT5 to HT1. Look up any player.</p>${searchBox()}
   <div class="stats"><div><b data-n="${P.length}">0</b><span>players ranked</span></div><div><b data-n="${total}">0</b><span>tiers logged</span></div>${MODES.map(m=>`<div><b data-n="${P.filter(p=>p.tiers[m.id]).length}">0</b><span>${m.n}</span></div>`).join('')}</div></section>
   ${order.length?`<div class="podium">${order.map(p=>`<a class="pod" href="#/player/${encodeURIComponent(p.name)}"><img src="${head(p.name,96)}" alt=""><div class="n">#${P.indexOf(p)+1} ${esc(p.name)}</div><div>${badge(p)}</div><div class="muted">${p.pts} pts</div><div>${chips(p)}</div></a>`).join('')}</div>`:''}
   <h2>Overall</h2>${overall(P.slice(0,10))}<p><a class="btn" href="#/rankings">Full rankings</a> <a class="btn" href="#/random">Random player</a></p>`;
